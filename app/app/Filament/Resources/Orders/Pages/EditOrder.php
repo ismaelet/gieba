@@ -44,6 +44,9 @@ class EditOrder extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            $this->getSaveFormAction()
+                ->submit(null)
+                ->action('save'),
             DeleteAction::make(),
             Action::make('duplicate')
                 ->label('Duplica ordine')
