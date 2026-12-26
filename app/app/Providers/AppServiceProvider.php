@@ -43,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
             \App\Models\Supplier\Order::class,
             \App\Models\Supplier\OrderItem::class,
             Supplier::class,
+            User::class,
         ] as $model) {
             Gate::policy($model, AdminResourcePolicy::class);
         }

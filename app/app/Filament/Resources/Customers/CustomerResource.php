@@ -42,16 +42,25 @@ class CustomerResource extends Resource
      */
     protected static ?int $navigationSort = 4;
 
+    /**
+     * Method: Configure the form schema for the resource
+     */
     public static function form(Schema $schema): Schema
     {
         return CustomerForm::configure($schema);
     }
 
+    /**
+     * Method: Configure the table schema for the resource
+     */
     public static function table(Table $table): Table
     {
         return CustomersTable::configure($table);
     }
 
+    /**
+     * Method: Get the relations for the resource
+     */
     public static function getRelations(): array
     {
         return [
@@ -59,6 +68,9 @@ class CustomerResource extends Resource
         ];
     }
 
+    /**
+     * Method: Get the pages for the resource
+     */
     public static function getPages(): array
     {
         return [

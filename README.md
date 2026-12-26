@@ -156,6 +156,11 @@ New admins default to read-only access. The superadmin migration promotes all ex
 when `php artisan migrate` runs. Emergency exit is restricted to superadmins and revokes panel
 access for all admins.
 
+In Filament's **Utenti** resource, admins can view each user's Admin and Superadmin flags.
+Superadmins can create and edit users, select their role, and set their password.
+Passwords are required on creation, stored hashed, and hidden when viewing records.
+Leave the password empty when editing to keep the current password.
+
 ## Development
 
 ### Docker Commands
