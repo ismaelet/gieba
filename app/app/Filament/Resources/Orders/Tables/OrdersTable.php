@@ -94,6 +94,7 @@ class OrdersTable
                     ->toggledHiddenByDefault(false),
 
                 ToggleColumn::make('billed')
+                    ->disabled(fn (): bool => ! is_superadmin())
                     ->label('Fatturato')
                     ->sortable()
                     ->toggleable()
@@ -295,6 +296,7 @@ class OrdersTable
                         }),
 
                     Action::make('merge')
+                        ->authorize('manage-admin-records')
                         ->label('Unisci a quest\'ordine')
                         ->color('amber')
                         ->icon(Heroicon::ArrowsPointingIn)
@@ -341,7 +343,7 @@ class OrdersTable
                     DeleteAction::make(),
                 ]),
             ])
-            ->recordUrl(fn (Order $record, ListOrders $livewire) => OrderResource::getUrl('edit', [
+            ->recordUrl(fn (Order $record, ListOrders $livewire) => OrderResource::getUrl(is_superadmin() ? 'edit' : 'view', [
                 'record' => $record,
                 'return_url' => self::currentListUrl($record, $livewire),
             ]))

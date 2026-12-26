@@ -83,6 +83,7 @@ trait CustomerSchema
                     })
                     ->suffixAction(
                         Action::make('copy')
+                            ->authorize('manage-admin-records')
                             ->icon(Heroicon::ClipboardDocumentList)
                             ->tooltip('Copia nome cliente')
                             ->color('gray')
@@ -135,6 +136,7 @@ trait CustomerSchema
                     })
                     ->createOptionAction(function ($action) {
                         return $action
+                            ->authorize('manage-admin-records')
                             ->label('Nuovo cliente')
                             ->modalHeading('Crea cliente')
                             ->modalSubmitActionLabel('Crea');

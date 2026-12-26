@@ -97,6 +97,7 @@ trait OrderItemsSchema
                     // Copy product name action
                     ->suffixAction(
                         Action::make('copy')
+                            ->authorize('manage-admin-records')
                             ->icon(Heroicon::ClipboardDocumentList)
                             ->tooltip('Copia nome prodotto')
                             ->color('gray')
@@ -139,6 +140,7 @@ trait OrderItemsSchema
                     })
                     ->createOptionAction(function ($action) {
                         return $action
+                            ->authorize('manage-admin-records')
                             ->label('Nuovo prodotto')
                             ->modalHeading('Crea prodotto')
                             ->modalSubmitActionLabel('Crea');
@@ -227,6 +229,7 @@ trait OrderItemsSchema
                     ->extraFieldWrapperAttributes(['class' => 'order-vat-field'])
                     ->aboveLabel(
                         Action::make('toggleAllVat')
+                            ->authorize('manage-admin-records')
                             ->label('IVA')
                             ->link()
                             ->color('gray')

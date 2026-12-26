@@ -57,6 +57,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 Action::make('emergency_exit')
+                    ->authorize('manage-admin-records')
                     ->action(fn () => redirect()->route('admin.emergency-exit'))
                     ->color('danger')
                     ->label('Emergency Exit')

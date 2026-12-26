@@ -148,6 +148,14 @@ Once the containers are running, the application is available at:
 
 The Vite development server is exposed on port `5173` and provides hot module replacement during frontend development.
 
+## Admin access
+
+Users with `admin = true` can access Filament and view tables and disabled record forms.
+Set both `admin = true` and `superadmin = true` to grant the existing full admin permissions.
+New admins default to read-only access. The superadmin migration promotes all existing admins
+when `php artisan migrate` runs. Emergency exit is restricted to superadmins and revokes panel
+access for all admins.
+
 ## Development
 
 ### Docker Commands

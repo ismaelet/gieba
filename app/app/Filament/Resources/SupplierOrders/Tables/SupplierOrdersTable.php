@@ -12,6 +12,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
@@ -124,8 +125,9 @@ class SupplierOrdersTable
             ->deferFilters(false)
             ->recordActions([
                 ActionGroup::make([
+                    ViewAction::make()->visible(fn (): bool => ! is_superadmin()),
                     EditAction::make()
-                        ->url(fn (Order $record, Component $livewire) => SupplierOrderResource::getUrl('edit', [
+                        ->url(fn (Order $record, Component $livewire) => SupplierOrderResource::getUrl(is_superadmin() ? 'edit' : 'view', [
                             'record' => $record,
                             'return_url' => self::currentListUrl($record, $livewire),
                         ])),
@@ -133,6 +135,7 @@ class SupplierOrdersTable
                     DeleteAction::make(),
 
                     Action::make('merge')
+                        ->authorize('manage-admin-records')
                         ->label('Unisci')
                         ->color('info')
                         ->icon(Heroicon::ArrowsPointingIn)
@@ -176,7 +179,7 @@ class SupplierOrdersTable
                         }),
                 ]),
             ])
-            ->recordUrl(fn (Order $record, Component $livewire) => SupplierOrderResource::getUrl('edit', [
+            ->recordUrl(fn (Order $record, Component $livewire) => SupplierOrderResource::getUrl(is_superadmin() ? 'edit' : 'view', [
                 'record' => $record,
                 'return_url' => self::currentListUrl($record, $livewire),
             ]))

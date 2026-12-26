@@ -38,5 +38,5 @@ Route::name('admin.')->middleware(['auth'])->group(function () {
         Auth::logout();
 
         return redirect()->route('home');
-    })->name('emergency-exit');
+    })->middleware('can:manage-admin-records')->name('emergency-exit');
 });

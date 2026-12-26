@@ -23,6 +23,7 @@ trait AddToSupplierButton
         return Group::make()
             ->schema([
                 Action::make('add_to_supplier')
+                    ->authorize('manage-admin-records')
                     ->label('Aggiungi a fornitore')
                     ->icon(Heroicon::Plus)
                     ->modalHeading('Aggiungi articoli ai fornitori')

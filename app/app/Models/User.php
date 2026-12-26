@@ -23,6 +23,7 @@ class User extends Authenticatable implements FilamentUser
         'email',
         'password',
         'admin',
+        'superadmin',
     ];
 
     /**
@@ -39,6 +40,8 @@ class User extends Authenticatable implements FilamentUser
     protected function casts(): array
     {
         return [
+            'admin' => 'boolean',
+            'superadmin' => 'boolean',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
@@ -52,6 +55,14 @@ class User extends Authenticatable implements FilamentUser
         return Attribute::make(
             get: fn (?string $value): string => $value ?: $this->email,
         );
+    }
+
+    /**
+     * Determine if the user has full admin permissions
+     */
+    public function isSuperadmin(): bool
+    {
+        return $this->admin && $this->superadmin;
     }
 
     /**

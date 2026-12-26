@@ -9,6 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -45,11 +46,13 @@ class CustomersTable
                 //
             ])
             ->recordActions([
+                ViewAction::make()->visible(fn (): bool => ! is_superadmin()),
                 EditAction::make(),
 
                 DeleteAction::make(),
 
                 Action::make('merge')
+                    ->authorize('manage-admin-records')
                     ->label('Unisci')
                     ->color('info')
                     ->icon(Heroicon::ArrowsPointingIn)

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\SupplierOrders;
 use App\Filament\Resources\SupplierOrders\Pages\CreateSupplierOrder;
 use App\Filament\Resources\SupplierOrders\Pages\EditSupplierOrder;
 use App\Filament\Resources\SupplierOrders\Pages\ListSupplierOrders;
+use App\Filament\Resources\SupplierOrders\Pages\ViewSupplierOrder;
 use App\Filament\Resources\SupplierOrders\Schemas\SupplierOrderForm;
 use App\Filament\Resources\SupplierOrders\Tables\SupplierOrdersTable;
 use App\Models\Supplier\Order;
@@ -63,6 +64,7 @@ class SupplierOrderResource extends Resource
         return [
             'index' => ListSupplierOrders::route('/'),
             'create' => CreateSupplierOrder::route('/create'),
+            'view' => ViewSupplierOrder::route('/{record}'),
             'edit' => EditSupplierOrder::route('/{record}/edit'),
         ];
     }

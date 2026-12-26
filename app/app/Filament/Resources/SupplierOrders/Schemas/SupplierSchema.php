@@ -24,6 +24,7 @@ trait SupplierSchema
                     ->required()
                     ->suffixAction(
                         Action::make('copy')
+                            ->authorize('manage-admin-records')
                             ->icon(Heroicon::ClipboardDocumentList)
                             ->tooltip('Copia nome fornitore')
                             ->color('gray')
@@ -66,6 +67,7 @@ trait SupplierSchema
                     })
                     ->createOptionAction(function ($action) {
                         return $action
+                            ->authorize('manage-admin-records')
                             ->label('Nuovo fornitore')
                             ->modalHeading('Crea fornitore')
                             ->modalSubmitActionLabel('Crea');

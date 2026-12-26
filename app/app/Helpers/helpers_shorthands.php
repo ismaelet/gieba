@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
  */
 function is_admin(): bool
 {
-    return (bool) Auth::user()?->is_admin;
+    return (bool) Auth::user()?->admin;
 }
 
 /**
@@ -16,7 +16,7 @@ function is_admin(): bool
  */
 function is_superadmin(): bool
 {
-    return (bool) Auth::user()?->is_superadmin;
+    return (bool) Auth::user()?->isSuperadmin();
 }
 
 /**
