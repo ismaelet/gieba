@@ -36,9 +36,9 @@ class UserResourceTest extends TestCase
 
         Schema::create('users', function (Blueprint $table): void {
             $table->id();
-            $table->string('name')->nullable();
-            $table->string('email')->unique();
-            $table->string('password');
+            $table->string('username', 50)->nullable();
+            $table->string('email', 50)->unique();
+            $table->string('password', 128);
             $table->boolean('admin')->default(false);
             $table->boolean('superadmin')->default(false);
             $table->rememberToken();
@@ -54,7 +54,7 @@ class UserResourceTest extends TestCase
     {
         Livewire::test(CreateUser::class)
             ->fillForm([
-                'name' => 'Test user',
+                'username' => 'Test user',
                 'email' => 'new@example.com',
                 'role' => $role,
                 'password' => 'secure-password',
@@ -63,6 +63,7 @@ class UserResourceTest extends TestCase
             ->assertHasNoFormErrors();
 
         $user = User::where('email', 'new@example.com')->sole();
+        $this->assertSame('Test user', $user->username);
         $this->assertSame('Test user', $user->name);
         $this->assertSame($admin, $user->admin);
         $this->assertSame($superadmin, $user->superadmin);
@@ -72,16 +73,17 @@ class UserResourceTest extends TestCase
     #[DataProvider('roles')]
     public function test_edit_loads_the_role_and_preserves_a_blank_password(string $role, bool $admin, bool $superadmin): void
     {
-        $user = User::create(['name' => 'Existing', 'email' => 'existing@example.com', 'password' => 'original-password', 'admin' => $admin, 'superadmin' => $superadmin]);
+        $user = User::create(['username' => 'Existing', 'email' => 'existing@example.com', 'password' => 'original-password', 'admin' => $admin, 'superadmin' => $superadmin]);
         $hash = $user->password;
 
         Livewire::test(EditUser::class, ['record' => $user->id])
             ->assertFormSet(['role' => $role, 'password' => null])
-            ->fillForm(['name' => 'Updated', 'password' => ''])
+            ->fillForm(['username' => 'Updated', 'password' => ''])
             ->call('save')
             ->assertHasNoFormErrors();
 
         $user->refresh();
+        $this->assertSame('Updated', $user->username);
         $this->assertSame('Updated', $user->name);
         $this->assertSame($hash, $user->password);
         $this->assertSame($admin, $user->admin);
@@ -146,6 +148,38 @@ class UserResourceTest extends TestCase
         $this->get(UserResource::getUrl('edit', ['record' => $users->last()->id]))->assertForbidden();
         $this->assertFalse(UserResource::canDelete($users->last()));
         $this->assertFalse(UserResource::canDeleteAny());
+    }
+
+    public function test_creation_without_a_username_uses_the_email_as_display_name(): void
+    {
+        Livewire::test(CreateUser::class)
+            ->assertFormFieldDoesNotExist('name')
+            ->fillForm([
+                'email' => 'unnamed@example.com',
+                'role' => 'admin',
+                'password' => 'secure-password',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $user = User::where('email', 'unnamed@example.com')->sole();
+        $this->assertNull($user->username);
+        $this->assertSame($user->email, $user->name);
+    }
+
+    public function test_creation_rejects_values_longer_than_legacy_column_limits(): void
+    {
+        Livewire::test(CreateUser::class)
+            ->fillForm([
+                'username' => str_repeat('a', 51),
+                'email' => str_repeat('a', 39).'@example.com',
+                'role' => 'admin',
+                'password' => 'secure-password',
+            ])
+            ->call('create')
+            ->assertHasFormErrors(['username' => 'max', 'email' => 'max']);
+
+        $this->assertSame(0, User::count());
     }
 
     public static function roles(): array

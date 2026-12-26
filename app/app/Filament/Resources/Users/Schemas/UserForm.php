@@ -13,14 +13,14 @@ class UserForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->label('Nome')
-                    ->maxLength(255),
+                TextInput::make('username')
+                    ->label('Nome utente')
+                    ->maxLength(50),
                 TextInput::make('email')
                     ->label('Email')
                     ->email()
                     ->required()
-                    ->maxLength(255)
+                    ->maxLength(50)
                     ->unique(ignoreRecord: true),
                 Select::make('role')
                     ->label('Ruolo')

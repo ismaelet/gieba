@@ -158,6 +158,7 @@ access for all admins.
 
 In Filament's **Utenti** resource, admins can view each user's Admin and Superadmin flags.
 Superadmins can create and edit users, select their role, and set their password.
+The form stores the user's display name in the legacy `username` column.
 Passwords are required on creation, stored hashed, and hidden when viewing records.
 Leave the password empty when editing to keep the current password.
 

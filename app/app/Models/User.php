@@ -20,6 +20,7 @@ class User extends Authenticatable implements FilamentUser
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
         'admin',
@@ -53,7 +54,7 @@ class User extends Authenticatable implements FilamentUser
     public function name(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $value): string => $value ?: $this->email,
+            get: fn (?string $value): string => $value ?: ($this->username ?: $this->email),
         );
     }
 
