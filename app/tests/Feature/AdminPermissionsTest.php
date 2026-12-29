@@ -109,7 +109,7 @@ class AdminPermissionsTest extends TestCase
         foreach ([false, true] as $superadmin) {
             $this->actingAs(new User(['admin' => true, 'superadmin' => $superadmin]));
 
-            foreach ([OrderResource::class, CustomerResource::class, SupplierOrderResource::class] as $resource) {
+            foreach ([OrderResource::class, CustomerResource::class, SupplierOrderResource::class, ProductResource::class] as $resource) {
                 $page = $resource::getPages()['index']->getPage();
                 $table = $resource::table(Table::make(new $page));
                 $this->assertSame($superadmin, $table->getAction('merge')->isAuthorized());
